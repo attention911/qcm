@@ -1,0 +1,330 @@
+"QCM:
+1. Apache Kafka est principalement :
+Réponse : - Une plateforme distribuée de flux d’événements
+
+2. Kafka repose principalement sur le modèle :
+Réponse : - Publish/Subscribe
+
+3. Dans Kafka, un Producer :
+Réponse : - Écrit les messages dans un topic
+
+4. Dans Kafka, un Consumer :
+Réponse : - Lit les messages
+
+5. Un Topic Kafka est :
+Réponse : - Une catégorie de messages
+
+6. Parmi les avantages de Kafka, on trouve :
+Réponse : - La tolérance aux pannes
+
+7. Les messages Kafka sont stockés dans :
+Réponse : - Des partitions
+
+8. Une partition Kafka fonctionne selon le principe :
+Réponse : - Append-only
+
+9. Concernant les partitions Kafka, on peut :
+Réponse : - Augmenter leur nombre
+
+10. Les messages Kafka sont généralement au format :
+Réponse : - Clé/Valeur
+
+11. L’objectif principal de la visualisation Big Data est :
+Réponse : - Représenter graphiquement de très grands volumes de données
+
+12. Une visualisation interactive devrait idéalement répondre en :
+Réponse : - Moins de 2 secondes
+
+13. L’overplotting correspond à :
+Réponse : - Une superposition excessive de points
+
+14. Quelle technique permet de réduire l’overplotting ?
+Réponse : - Heatmap
+
+15. Le Server-Side Rendering consiste à :
+Réponse : - Effectuer les calculs sur le cluster
+
+16. Quelle solution est adaptée aux tableaux de bord Big Data ?
+Réponse : - Apache Superset
+
+17. La pré-agrégation consiste à :
+Réponse : - Calculer les agrégats à l’avance
+
+18. Quel moteur est connu pour offrir une très faible latence analytique ?
+Réponse : - ClickHouse
+
+19. Dans l’architecture Lambda, la Speed Layer traite :
+Réponse : - Les données streaming récentes
+
+20. L’architecture Kappa :
+Réponse : - Supprime la Batch Layer
+
+21. HyperLogLog sert principalement à :
+Réponse : - Compter approximativement les éléments distincts
+
+22. T-Digest permet principalement :
+Réponse : - De calculer ou estimer des percentiles
+
+23. Le Sampling est préférable lorsque :
+Réponse : - La vitesse est prioritaire
+
+24. Le Full Scan est recommandé pour :
+Réponse : - Les données financières ou réglementaires
+
+25. Apache Spark est :
+Réponse : - Un framework Big Data
+
+26. Spark a été développé initialement à :
+Réponse : - Berkeley
+
+27. Spark est particulièrement efficace grâce :
+Réponse : - Au stockage en mémoire
+
+28. Hadoop MapReduce est moins performant pour :
+Réponse : - Les traitements multi-passes
+
+29. Dans Spark, les résultats intermédiaires sont principalement :
+Réponse : - Stockés en mémoire quand c’est possible
+
+30. Spark peut être jusqu’à :
+Réponse : - 10 fois plus rapide sur disque
+
+31. Spark peut travailler :
+Réponse : - En mémoire et sur disque
+
+32. RDD signifie :
+Réponse : - Resilient Distributed Dataset
+
+33. Le mot Resilient dans RDD signifie que :
+Réponse : - Le RDD supporte la tolérance aux pannes
+
+34. Spark est principalement écrit en :
+Réponse : - Scala
+
+35. Spark s’exécute sur :
+Réponse : - JVM
+
+36. Quel langage est supporté par Spark ?
+Réponse : - Toutes les réponses
+
+37. Spark Streaming permet :
+Réponse : - Le traitement des flux de données
+
+38. Parmi les modules Spark, on trouve :
+Réponse : - Toutes les réponses
+
+39. Kafka est principalement utilisé pour :
+Réponse : - Le streaming d’événements
+
+40. Quelle architecture conserve à la fois Batch Layer et Speed Layer ?
+Réponse : - Lambda
+
+41. Quel composant Spark permet les requêtes SQL ?
+Réponse : - Spark SQL
+
+42. Quel algorithme permet de compter approximativement les utilisateurs uniques ?
+Réponse : - HyperLogLog
+
+43. Quel est le principal avantage du stockage en mémoire de Spark ?
+Réponse : - La vitesse d’exécution
+
+44. Un topic Kafka contient principalement :
+Réponse : - Des partitions
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+1. Création d'un Topic Kafka :
+kafka-topics.sh --create --zookeeper localhost:2181 \
+--replication-factor 1 --partitions 1 \
+--topic topic_etudiants
+
+2. Afficher la liste des Topics :
+kafka-topics.sh --list --zookeeper localhost:2181
+
+3. Producer (Envoyer les données vers Kafka)
+Depuis un fichier JSON : 
+cat /root/data/etudiants.json | kafka-console-producer.sh \
+--broker-list localhost:9092 \
+--topic topic_etudiants
+
+4. Consumer (Lire les données du Topic) :
+kafka-console-consumer.sh --zookeeper localhost:2181 \
+--topic topic_etudiants \
+--from-beginning
+
+5. Consumer + Sauvegarde dans fichier local :
+kafka-console-consumer.sh --zookeeper localhost:2181 \
+--topic topic_etudiants \
+--from-beginning \
+--timeout-ms 10000 > /root/etudiants_kafka.json
+
+| Spark SQL : 
+
+1. Créer une SparkSession nommée DidacLabSpark
+val spark = SparkSession.builder()
+.appName("DidacLabSpark")
+.master("local[*]")
+.getOrCreate()
+
+2. Charger le fichier etudiants.json
+val etudiantsDF = spark.read.json("etudiants.json")
+
+3. Afficher le contenu du DataFrame
+etudiantsDF.show()
+
+4. Afficher le schéma du DataFrame
+etudiantsDF.printSchema()
+
+5. Afficher le nombre d'enregistrements
+etudiantsDF.count()
+
+6. Transformer le DataFrame en vue SQL
+etudiantsDF.createOrReplaceTempView("etudiants")
+
+7. Afficher tous les étudiants
+spark.sql("SELECT * FROM etudiants").show()
+
+8. Afficher les étudiants de sexe féminin
+spark.sql("""
+SELECT *
+FROM etudiants
+WHERE sexe='F'
+""").show()
+
+9. Afficher les étudiants âgés de plus de 23 ans
+spark.sql("""
+SELECT *
+FROM etudiants
+WHERE age > 23
+""").show()
+
+10. Afficher les filières du département Informatique
+spark.sql("""
+SELECT f.*
+FROM filieres f
+JOIN departements d
+ON f.codeD=d.codeD
+WHERE d.designationD='Informatique'
+""").show()
+
+11. Afficher le nom complet, la filière et le département de chaque étudiant
+spark.sql("""
+SELECT
+e.nom,
+e.prenom,
+f.designationF,
+d.designationD
+FROM etudiants e
+JOIN filieres f
+ON e.codeF=f.codeF
+JOIN departements d
+ON f.codeD=d.codeD
+""").show()
+
+12. Calculer le montant total payé par chaque étudiant
+spark.sql("""
+SELECT
+e.nom,
+e.prenom,
+SUM(i.montant) AS total
+FROM etudiants e
+JOIN inscriptions i
+ON e.codeE=i.codeE
+GROUP BY e.nom,e.prenom
+""").show()
+
+13. Afficher la filière ayant le plus d'inscriptions
+spark.sql("""
+SELECT
+f.designationF,
+COUNT(*) AS nb
+FROM inscriptions i
+JOIN etudiants e
+ON i.codeE=e.codeE
+JOIN filieres f
+ON e.codeF=f.codeF
+GROUP BY f.designationF
+ORDER BY nb DESC
+LIMIT 1
+""").show()
+
+14. Calculer l'âge moyen par filière
+spark.sql("""
+SELECT
+f.designationF,
+AVG(e.age) AS age_moyen
+FROM etudiants e
+JOIN filieres f
+ON e.codeF=f.codeF
+GROUP BY f.designationF
+""").show()
+
+15. Calculer le montant moyen des inscriptions par département
+spark.sql("""
+SELECT
+d.designationD,
+AVG(i.montant) AS moyenne
+FROM inscriptions i
+JOIN etudiants e
+ON i.codeE=e.codeE
+JOIN filieres f
+ON e.codeF=f.codeF
+JOIN departements d
+ON f.codeD=d.codeD
+GROUP BY d.designationD
+""").show()
+
+16. Calculer le nombre d'étudiants par sexe
+spark.sql("""
+SELECT
+sexe,
+COUNT(*) AS total
+FROM etudiants
+GROUP BY sexe
+""").show()
+
+17. Afficher les départements dont les recettes dépassent 50000 DH
+spark.sql("""
+SELECT
+d.designationD,
+SUM(i.montant) AS recette
+FROM inscriptions i
+JOIN etudiants e
+ON i.codeE=e.codeE
+JOIN filieres f
+ON e.codeF=f.codeF
+JOIN departements d
+ON f.codeD=d.codeD
+GROUP BY d.designationD
+HAVING SUM(i.montant) > 50000
+""").show()
+
+18. Créer une fonction UDF categorieAge()
+val categorieAge = udf((age:Int) =>
+{
+if(age < 20) "Jeune"
+else if(age <= 25) "Adulte"
+else "Senior"
+})
+
+19. Appliquer la fonction categorieAge()
+etudiantsDF.withColumn(
+"categorie",
+categorieAge(etudiantsDF("age"))
+).show()
+
+20. Mettre le DataFrame inscriptions en cache
+inscriptionsDF.cache()
+
+21. Exporter les étudiants majeurs en JSON
+etudiantsDF
+.filter("age >= 18")
+.write
+.mode("overwrite")
+.json("/output/etudiants_majeurs")
+
+22. Exporter les étudiants majeurs en CSV
+etudiantsDF
+.filter("age >= 18")
+.write
+.mode("overwrite")
+.csv("/output/etudiants_majeurs")"
